@@ -1,57 +1,78 @@
 # Contributing to skegdb projects
 
-Thanks for thinking about contributing. This file is the organization
-default and applies to every public repo under
-[`skegdb`](https://github.com/skegdb) that does not ship its own
-`CONTRIBUTING.md`.
+This is the default guide for every skegdb repository that does not ship its
+own `CONTRIBUTING.md`.
 
-## How to contribute
+## Start with an issue
 
-1. **Open an issue first** for anything bigger than a typo or a
-   one-line fix. Describe what you want to change and why; we'll align
-   on the approach before code review.
-2. **Fork** the relevant repo and create a topic branch.
-3. **Run the local checks** before opening a PR:
-   - Rust repos: `cargo fmt --all -- --check`, `cargo clippy
-     --workspace --all-targets -- -D warnings`, `cargo test --workspace`.
-   - Python repos: `ruff check .`, `pytest`.
-4. **One change per PR.** If you fix two unrelated things, open two
-   PRs. Reviewers can land them faster.
-5. **Sign your commits** (`git commit -S`). Org rulesets require it on
-   protected branches.
-6. **Write commit messages that explain the why**, not the what. The
-   diff already shows the what.
+Search the existing issues of the repository first. Open or use an issue before
+starting a pull request for a bug or a proposed change. Keep it to one problem
+or request. For changes to an API, a storage format or a default, discuss the
+approach in the issue before implementing it. A typo or broken documentation
+link can go directly to a pull request.
 
-## Code style
+- For a bug, include the version of the project, operating system and
+  architecture, and the shortest steps that reproduce it. Say what you
+  expected and what happened.
+- For a proposal, describe the user problem and how we can tell it is solved.
+- Use synthetic data when possible. Remove credentials and private data from
+  examples, logs and attachments.
+- [Report vulnerabilities privately](https://github.com/skegdb/.github/blob/main/SECURITY.md).
 
-Conventions vary per language; the project's `rustfmt.toml`,
-`.editorconfig`, and `pyproject.toml` are the source of truth. CI will
-fail on style violations.
+## Keep changes focused
 
-Avoid em-dash (`—`) in source code comments. Use a normal hyphen or
-restructure the sentence. (Project-wide preference.)
+Link the issue and keep the pull request to one logical change. Leave unrelated
+refactoring and formatting for separate work. In a few sentences, explain what
+changed, why, and how you checked it. Update the user documentation when
+behaviour changes.
 
-## Tests
+For a bug fix, start with a regression test that fails for the reason you are
+fixing. Describe the checks you actually ran and mention any relevant gaps.
+Keep code comments focused on behaviour and constraints that are hard to infer
+from the code.
 
-Add a test for any behaviour you change. Integration tests live under
-`tests/` (Rust) or `tests/` (Python). Bench changes go through
-`skegdb/skeg-testing`.
+## Using AI and writing tools
 
-## Filing a bug
+AI assistance is welcome. A short note about how you used it is appreciated
+and optional. Keep issues small enough to discuss and changes small enough to
+review. Before posting, read the full diff and check the code, tests and
+claims you are asking others to review. Be ready to explain your decisions
+and revise the work.
 
-Use the GitHub issue tracker on the relevant repo. Include:
+We prefer brief, clear descriptions in your own words. Translation and
+editing tools are welcome. Post issues, review comments and replies yourself
+after reading and checking them. Every contribution needs a person who can
+answer questions and take responsibility for what was submitted.
 
-- skeg version (`skeg --version`)
-- Operating system and architecture
-- Steps to reproduce
-- Expected vs actual behaviour
+## Follow through
 
-## Security issues
+Reply to requests for information or review. If you need time, leave a brief
+update or mark the pull request as a draft. If you stop working on it, say
+where you left off and close the pull request so someone else can pick up the
+issue. A reproducible bug can stay open for another contributor.
 
-Do **not** open a public issue. See `SECURITY.md`.
+Maintainers may close a pull request or an incomplete report when a request
+for information goes unanswered. The discussion can resume when someone has
+the missing details or is ready to continue the work.
 
-## License
+## Commits
 
-By contributing you agree your work is licensed under
-[Apache-2.0](LICENSE-APACHE) (the project license), unless the
-specific repo states otherwise.
+Make one logical change per commit. Use a single-line subject of at most
+72 characters, starting with a capital letter and ending without a period.
+Add a body when the reason needs explanation. Use the same style for the
+pull request title.
+
+Please try to sign your commits with `git commit -S`. Signing is optional
+today and may become a merge requirement later. [GitHub's guide to signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits)
+covers setup.
+
+## Working with others
+
+Follow the [skegdb code of conduct](https://github.com/skegdb/.github/blob/main/CODE_OF_CONDUCT.md).
+Treat people with respect, including newcomers. Keep disagreement focused on
+the proposal, its trade-offs and the evidence. Give people time to respond and
+continue existing discussions when they already cover your question. Respect
+the privacy of others in examples, screenshots and logs.
+
+Submit only work you have the right to contribute under the license of the
+repository, Apache-2.0 unless the repository states otherwise.
